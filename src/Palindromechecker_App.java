@@ -1,6 +1,4 @@
-import java.util.LinkedList;
-import java.util.Queue;
-import java.util.Stack;
+import java.util.*;
 
 public class Palindromechecker_App {
 
@@ -10,28 +8,27 @@ public class Palindromechecker_App {
 
     public static void main(String[] args) {
 
-        // Define the input string to validate
-        String input = "civic";
 
-        // Create a Queue to store characters in FIFO order
-        Queue<Character> queue = new LinkedList<>();
+        String input = "refer";
 
-        // Create a Stack to store characters in LIFO order
-        Stack<Character> stack = new Stack<>();
 
-        // Insert each character into both queue and stack
+        Deque<Character> deque = new ArrayDeque<>();
+
+
         for (char c : input.toCharArray()) {
-            queue.add(c);     // Enqueue (FIFO)
-            stack.push(c);    // Push (LIFO)
+            deque.addLast(c);
         }
 
-        // Flag to track palindrome status
+
         boolean isPalindrome = true;
 
-        // Compare characters until the queue becomes empty
-        while (!queue.isEmpty()) {
 
-            if (!queue.remove().equals(stack.pop())) {
+        while (deque.size() > 1) {
+
+            char front = deque.removeFirst();
+            char rear = deque.removeLast();
+
+            if (front != rear) {
                 isPalindrome = false;
                 break;
             }
