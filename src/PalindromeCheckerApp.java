@@ -1,31 +1,32 @@
 public class PalindromeCheckerApp {
+    static boolean isPalindrome(String str) {
+        int start = 0;
+        int end = str.length() - 1;
 
-
-    static boolean isPalindrome(String str, int start, int end) {
-
-        if (start >= end) {
-            return true;
+        while (start < end) {
+            if (str.charAt(start) != str.charAt(end)) {
+                return false;
+            }
+            start++;
+            end--;
         }
 
-
-        if (str.charAt(start) != str.charAt(end)) {
-            return false;
-        }
-
-
-        return isPalindrome(str, start + 1, end - 1);
+        return true;
     }
 
     public static void main(String[] args) {
 
 
-        String word = "level";
+        String input = "A man a plan a canal Panama";
 
 
-        if (isPalindrome(word, 0, word.length() - 1)) {
-            System.out.println("The word \"" + word + "\" is a Palindrome.");
+        String normalized = input.replaceAll("\\s+", "").toLowerCase();
+
+
+        if (isPalindrome(normalized)) {
+            System.out.println("The phrase \"" + input + "\" is a Palindrome (case & space ignored).");
         } else {
-            System.out.println("The word \"" + word + "\" is NOT a Palindrome.");
+            System.out.println("The phrase \"" + input + "\" is NOT a Palindrome (case & space ignored).");
         }
 
         System.out.println("Program executed successfully!");
