@@ -1,87 +1,28 @@
 public class PalindromeCheckerApp {
 
-    static class Node {
-        char data;
-        Node next;
 
-        Node(char data) {
-            this.data = data;
-            this.next = null;
-        }
-    }
+    static boolean isPalindrome(String str, int start, int end) {
 
-    static Node reverse(Node head) {
-        Node prev = null;
-        Node current = head;
-        Node next = null;
-
-        while (current != null) {
-            next = current.next;
-            current.next = prev;
-            prev = current;
-            current = next;
-        }
-
-        return prev;
-    }
-
-
-    static boolean isPalindrome(Node head) {
-        if (head == null || head.next == null) return true;
-
-
-        Node slow = head;
-        Node fast = head;
-
-        while (fast.next != null && fast.next.next != null) {
-            slow = slow.next;
-            fast = fast.next.next;
+        if (start >= end) {
+            return true;
         }
 
 
-        Node secondHalf = reverse(slow.next);
-
-
-        Node firstHalf = head;
-        Node tempSecond = secondHalf;
-        boolean result = true;
-
-        while (tempSecond != null) {
-            if (firstHalf.data != tempSecond.data) {
-                result = false;
-                break;
-            }
-            firstHalf = firstHalf.next;
-            tempSecond = tempSecond.next;
+        if (str.charAt(start) != str.charAt(end)) {
+            return false;
         }
 
 
-        slow.next = reverse(secondHalf);
-
-        return result;
+        return isPalindrome(str, start + 1, end - 1);
     }
 
     public static void main(String[] args) {
 
 
-        String word = "madam";
+        String word = "level";
 
 
-        Node head = null;
-        Node tail = null;
-        for (int i = 0; i < word.length(); i++) {
-            Node newNode = new Node(word.charAt(i));
-            if (head == null) {
-                head = newNode;
-                tail = newNode;
-            } else {
-                tail.next = newNode;
-                tail = newNode;
-            }
-        }
-
-
-        if (isPalindrome(head)) {
+        if (isPalindrome(word, 0, word.length() - 1)) {
             System.out.println("The word \"" + word + "\" is a Palindrome.");
         } else {
             System.out.println("The word \"" + word + "\" is NOT a Palindrome.");
