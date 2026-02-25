@@ -1,32 +1,41 @@
+import java.util.Stack;
+
 public class PalindromeCheckerApp {
-    static boolean isPalindrome(String str) {
-        int start = 0;
-        int end = str.length() - 1;
 
-        while (start < end) {
-            if (str.charAt(start) != str.charAt(end)) {
-                return false;
+    static class PalindromeChecker {
+
+
+        public boolean checkPalindrome(String word) {
+            if (word == null || word.isEmpty()) return false;
+
+            Stack<Character> stack = new Stack<>();
+
+            for (int i = 0; i < word.length(); i++) {
+                stack.push(word.charAt(i));
             }
-            start++;
-            end--;
-        }
 
-        return true;
+            String reversed = "";
+            while (!stack.isEmpty()) {
+                reversed += stack.pop();
+            }
+
+            return word.equals(reversed);
+        }
     }
 
     public static void main(String[] args) {
 
 
-        String input = "A man a plan a canal Panama";
+        PalindromeChecker checker = new PalindromeChecker();
 
 
-        String normalized = input.replaceAll("\\s+", "").toLowerCase();
+        String word = "deed";
 
 
-        if (isPalindrome(normalized)) {
-            System.out.println("The phrase \"" + input + "\" is a Palindrome (case & space ignored).");
+        if (checker.checkPalindrome(word)) {
+            System.out.println("The word \"" + word + "\" is a Palindrome.");
         } else {
-            System.out.println("The phrase \"" + input + "\" is NOT a Palindrome (case & space ignored).");
+            System.out.println("The word \"" + word + "\" is NOT a Palindrome.");
         }
 
         System.out.println("Program executed successfully!");
